@@ -1,6 +1,6 @@
 build/
-build-pico/
 _deps/
 generated/
 *.uf2
 *.dis
+.DS_Store

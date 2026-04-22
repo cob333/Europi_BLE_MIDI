@@ -1,0 +1,7 @@
+{
+	"InstallScripts" : 
+	[
+		"/Users/yangwenhaomac/Desktop/EuroPi/BLE_MIDI/build-pico/pioasm/cmake_install.cmake"
+	],
+	"Parallel" : false
+}

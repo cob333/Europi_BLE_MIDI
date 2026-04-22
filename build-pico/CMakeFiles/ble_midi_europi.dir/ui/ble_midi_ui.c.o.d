@@ -1,0 +1,37 @@
+CMakeFiles/ble_midi_europi.dir/ui/ble_midi_ui.c.o: \
+ /Users/yangwenhaomac/Desktop/EuroPi/BLE_MIDI/ui/ble_midi_ui.c \
+ /Users/yangwenhaomac/Desktop/EuroPi/BLE_MIDI/ui/ble_midi_ui.h \
+ /Users/yangwenhaomac/Desktop/EuroPi/BLE_MIDI/ble_midi_types.h \
+ /opt/homebrew/Cellar/arm-none-eabi-gcc/15.2.0/lib/gcc/arm-none-eabi/15.2.0/include/stdbool.h \
+ /opt/homebrew/Cellar/arm-none-eabi-gcc/15.2.0/lib/gcc/arm-none-eabi/15.2.0/include/stddef.h \
+ /opt/homebrew/Cellar/arm-none-eabi-gcc/15.2.0/lib/gcc/arm-none-eabi/15.2.0/include/stdint.h \
+ /Users/yangwenhaomac/Desktop/Eurorack/Perfomer/performer/tools/gcc-arm-none-eabi/arm-none-eabi/include/stdint.h \
+ /Users/yangwenhaomac/Desktop/Eurorack/Perfomer/performer/tools/gcc-arm-none-eabi/arm-none-eabi/include/machine/_default_types.h \
+ /Users/yangwenhaomac/Desktop/Eurorack/Perfomer/performer/tools/gcc-arm-none-eabi/arm-none-eabi/include/sys/features.h \
+ /Users/yangwenhaomac/Desktop/Eurorack/Perfomer/performer/tools/gcc-arm-none-eabi/arm-none-eabi/include/_newlib_version.h \
+ /Users/yangwenhaomac/Desktop/Eurorack/Perfomer/performer/tools/gcc-arm-none-eabi/arm-none-eabi/include/sys/_intsup.h \
+ /Users/yangwenhaomac/Desktop/Eurorack/Perfomer/performer/tools/gcc-arm-none-eabi/arm-none-eabi/include/sys/_stdint.h \
+ /Users/yangwenhaomac/Desktop/Eurorack/Perfomer/performer/tools/gcc-arm-none-eabi/arm-none-eabi/include/stdio.h \
+ /Users/yangwenhaomac/Desktop/Eurorack/Perfomer/performer/tools/gcc-arm-none-eabi/arm-none-eabi/include/_ansi.h \
+ /Users/yangwenhaomac/Desktop/Eurorack/Perfomer/performer/tools/gcc-arm-none-eabi/arm-none-eabi/include/newlib.h \
+ /Users/yangwenhaomac/Desktop/Eurorack/Perfomer/performer/tools/gcc-arm-none-eabi/arm-none-eabi/include/sys/config.h \
+ /Users/yangwenhaomac/Desktop/Eurorack/Perfomer/performer/tools/gcc-arm-none-eabi/arm-none-eabi/include/machine/ieeefp.h \
+ /Users/yangwenhaomac/Desktop/Eurorack/Perfomer/performer/tools/gcc-arm-none-eabi/arm-none-eabi/include/sys/cdefs.h \
+ /opt/homebrew/Cellar/arm-none-eabi-gcc/15.2.0/lib/gcc/arm-none-eabi/15.2.0/include/stdarg.h \
+ /Users/yangwenhaomac/Desktop/Eurorack/Perfomer/performer/tools/gcc-arm-none-eabi/arm-none-eabi/include/sys/reent.h \
+ /Users/yangwenhaomac/Desktop/Eurorack/Perfomer/performer/tools/gcc-arm-none-eabi/arm-none-eabi/include/_ansi.h \
+ /Users/yangwenhaomac/Desktop/Eurorack/Perfomer/performer/tools/gcc-arm-none-eabi/arm-none-eabi/include/sys/_types.h \
+ /Users/yangwenhaomac/Desktop/Eurorack/Perfomer/performer/tools/gcc-arm-none-eabi/arm-none-eabi/include/machine/_types.h \
+ /Users/yangwenhaomac/Desktop/Eurorack/Perfomer/performer/tools/gcc-arm-none-eabi/arm-none-eabi/include/sys/lock.h \
+ /Users/yangwenhaomac/Desktop/Eurorack/Perfomer/performer/tools/gcc-arm-none-eabi/arm-none-eabi/include/sys/types.h \
+ /Users/yangwenhaomac/Desktop/Eurorack/Perfomer/performer/tools/gcc-arm-none-eabi/arm-none-eabi/include/machine/endian.h \
+ /Users/yangwenhaomac/Desktop/Eurorack/Perfomer/performer/tools/gcc-arm-none-eabi/arm-none-eabi/include/machine/_endian.h \
+ /Users/yangwenhaomac/Desktop/Eurorack/Perfomer/performer/tools/gcc-arm-none-eabi/arm-none-eabi/include/sys/select.h \
+ /Users/yangwenhaomac/Desktop/Eurorack/Perfomer/performer/tools/gcc-arm-none-eabi/arm-none-eabi/include/sys/_sigset.h \
+ /Users/yangwenhaomac/Desktop/Eurorack/Perfomer/performer/tools/gcc-arm-none-eabi/arm-none-eabi/include/sys/_timeval.h \
+ /Users/yangwenhaomac/Desktop/Eurorack/Perfomer/performer/tools/gcc-arm-none-eabi/arm-none-eabi/include/sys/timespec.h \
+ /Users/yangwenhaomac/Desktop/Eurorack/Perfomer/performer/tools/gcc-arm-none-eabi/arm-none-eabi/include/sys/_timespec.h \
+ /Users/yangwenhaomac/Desktop/Eurorack/Perfomer/performer/tools/gcc-arm-none-eabi/arm-none-eabi/include/sys/_pthreadtypes.h \
+ /Users/yangwenhaomac/Desktop/Eurorack/Perfomer/performer/tools/gcc-arm-none-eabi/arm-none-eabi/include/machine/types.h \
+ /Users/yangwenhaomac/Desktop/Eurorack/Perfomer/performer/tools/gcc-arm-none-eabi/arm-none-eabi/include/sys/stdio.h \
+ /Users/yangwenhaomac/Desktop/EuroPi/BLE_MIDI/board/europi_board.h

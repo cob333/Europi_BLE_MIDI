@@ -1,0 +1,24 @@
+CMakeFiles/ble_midi_europi.dir/Users/yangwenhaomac/pico/pico-sdk/lib/btstack/src/btstack_slip.c.o: \
+ /Users/yangwenhaomac/pico/pico-sdk/lib/btstack/src/btstack_slip.c \
+ /Users/yangwenhaomac/pico/pico-sdk/lib/btstack/src/btstack_slip.h \
+ /opt/homebrew/Cellar/arm-none-eabi-gcc/15.2.0/lib/gcc/arm-none-eabi/15.2.0/include/stdint.h \
+ /Users/yangwenhaomac/Desktop/Eurorack/Perfomer/performer/tools/gcc-arm-none-eabi/arm-none-eabi/include/stdint.h \
+ /Users/yangwenhaomac/Desktop/Eurorack/Perfomer/performer/tools/gcc-arm-none-eabi/arm-none-eabi/include/machine/_default_types.h \
+ /Users/yangwenhaomac/Desktop/Eurorack/Perfomer/performer/tools/gcc-arm-none-eabi/arm-none-eabi/include/sys/features.h \
+ /Users/yangwenhaomac/Desktop/Eurorack/Perfomer/performer/tools/gcc-arm-none-eabi/arm-none-eabi/include/_newlib_version.h \
+ /Users/yangwenhaomac/Desktop/Eurorack/Perfomer/performer/tools/gcc-arm-none-eabi/arm-none-eabi/include/sys/_intsup.h \
+ /Users/yangwenhaomac/Desktop/Eurorack/Perfomer/performer/tools/gcc-arm-none-eabi/arm-none-eabi/include/sys/_stdint.h \
+ /Users/yangwenhaomac/pico/pico-sdk/lib/btstack/src/btstack_debug.h \
+ /Users/yangwenhaomac/Desktop/EuroPi/BLE_MIDI/btstack_config.h \
+ /Users/yangwenhaomac/pico/pico-sdk/lib/btstack/src/btstack_defines.h \
+ /Users/yangwenhaomac/pico/pico-sdk/lib/btstack/src/btstack_version.h \
+ /Users/yangwenhaomac/pico/pico-sdk/lib/btstack/src/btstack_linked_list.h \
+ /Users/yangwenhaomac/pico/pico-sdk/lib/btstack/src/btstack_bool.h \
+ /opt/homebrew/Cellar/arm-none-eabi-gcc/15.2.0/lib/gcc/arm-none-eabi/15.2.0/include/stdbool.h \
+ /Users/yangwenhaomac/pico/pico-sdk/lib/btstack/src/hci_dump.h \
+ /opt/homebrew/Cellar/arm-none-eabi-gcc/15.2.0/lib/gcc/arm-none-eabi/15.2.0/include/stdarg.h \
+ /Users/yangwenhaomac/Desktop/Eurorack/Perfomer/performer/tools/gcc-arm-none-eabi/arm-none-eabi/include/assert.h \
+ /Users/yangwenhaomac/Desktop/Eurorack/Perfomer/performer/tools/gcc-arm-none-eabi/arm-none-eabi/include/_ansi.h \
+ /Users/yangwenhaomac/Desktop/Eurorack/Perfomer/performer/tools/gcc-arm-none-eabi/arm-none-eabi/include/newlib.h \
+ /Users/yangwenhaomac/Desktop/Eurorack/Perfomer/performer/tools/gcc-arm-none-eabi/arm-none-eabi/include/sys/config.h \
+ /Users/yangwenhaomac/Desktop/Eurorack/Perfomer/performer/tools/gcc-arm-none-eabi/arm-none-eabi/include/machine/ieeefp.h
