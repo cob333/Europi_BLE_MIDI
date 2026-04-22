@@ -2,7 +2,7 @@
 
 这是一个面向 `RP2350 / Raspberry Pi Pico 2 W` 的 EuroPi 固件项目，用于把标准 `BLE MIDI` 无线输入转换为 `6 路 CV` 输出。
 
-固件会将 Pico 2 W 作为 BLE MIDI 外设运行，接收来自手机、平板、电脑或其他 BLE MIDI 主机的消息，并把它们映射为 Eurorack 环境下可用的音高、电平、触发、传输控制与时钟信号。
+固件会将 Pico 2 W 作为 BLE MIDI 外设运行，接收来自手机、平板、电脑或其他 BLE MIDI 主机的消息，并把它们映射为 Eurorack 环境下可用的 CV 信号。
 
 [English README](README.md)
 
@@ -12,11 +12,32 @@
 - `6` 路独立 EuroPi 输出
 - 支持输出类型：`Gate`、`Note`、`CC`、`Transport`、`Clock`
 - 每路输出都可独立设置 MIDI 通道 `1-16`
-- 单通道最多 `6` 声部，支持 oldest-note stealing
+- 单通道最多 `6` 声部
 - 每路输出支持 `11` 点校准，并保存到板载 Flash
 - 支持 `SSD1306 128x32` OLED 文本界面
 - 配置与校准数据可持久化保存
-- 基于 Pico SDK 与 BTstack，目标板卡为 `pico2_w`
+
+## 支持的输出模式
+6 路输出都可以独立配置为以下任意模式：
+- `Gate`：音符门控输出
+- `Note`：音高 CV 输出，按 1V/Oct 逻辑生成，并支持+-8oct偏移
+- `CC`：将 MIDI CC `0-127` 映射到 `0-10V`
+- `Transport`：输出 `Run Gate`、`Start Trigger` 或 `Stop Trigger`
+- `Clock`：输出 `2 PPQ` 或 `4 PPQ` 时钟脉冲
+
+## 面板操作
+
+| 控件 | 作用 |
+| --- | --- |
+| `B1` | 选择上一条 CV 输出 |
+| `B2` | 选择下一条 CV 输出 |
+| `K1` | 切换当前输出的模式类型 |
+| `K2` | 修改当前模式参数 |
+| 按住 `B2` 再转 `K2` | 修改当前输出的 MIDI 通道 |
+| 同时按下 `B1 + B2` | 保存当前配置到 Flash |
+| 按住 `B1 + B2` 约 `3 秒` | 进入校准模式 |
+
+OLED 会显示当前 BLE 连接状态、所选 CV 编号、模式类型、MIDI 通道，以及当前模式的关键参数。
 
 ## 性能与关键参数
 
@@ -44,15 +65,6 @@
 | BLE 连接参数请求 | `7.5-15 ms` |
 | 启动后系统时钟目标 | 尝试提升到 `250 MHz` |
 
-## 支持的输出模式
-
-6 路输出都可以独立配置为以下任意模式：
-
-- `Gate`：音符门控输出
-- `Note`：音高 CV 输出，按 1V/Oct 逻辑生成，并支持八度偏移
-- `CC`：将 MIDI CC `0-127` 映射到 `0-10V`
-- `Transport`：输出 `Run Gate`、`Start Trigger` 或 `Stop Trigger`
-- `Clock`：输出 `2 PPQ` 或 `4 PPQ` 时钟脉冲
 
 ## 默认配置
 
@@ -68,20 +80,6 @@
 | `CV6` | `Clock 4 PPQ` |
 
 全部默认工作在 MIDI 通道 `1`。
-
-## 面板操作
-
-| 控件 | 作用 |
-| --- | --- |
-| `B1` | 选择上一条 CV 输出 |
-| `B2` | 选择下一条 CV 输出 |
-| `K1` | 切换当前输出的模式类型 |
-| `K2` | 修改当前模式参数 |
-| 按住 `B2` 再转 `K2` | 修改当前输出的 MIDI 通道 |
-| 同时按下 `B1 + B2` | 保存当前配置到 Flash |
-| 按住 `B1 + B2` 约 `3 秒` | 进入校准模式 |
-
-OLED 会显示当前 BLE 连接状态、所选 CV 编号、模式类型、MIDI 通道，以及当前模式的关键参数。
 
 ## 声部分配逻辑
 
@@ -145,7 +143,7 @@ cmake --build build-pico -j4
 
 1. 按住 Pico 2 W 的 `BOOTSEL` 键。
 2. 连接 USB 到电脑。
-3. 等待磁盘以 `RPI-RP2` 挂载后松开按键。
+3. 等待磁盘以 `RP2350` 挂载后松开按键。
 4. 将 `build-pico/ble_midi_europi.uf2` 拷贝到该磁盘。
 5. 板子会自动重启并运行固件。
 
@@ -180,6 +178,4 @@ picotool load -f build-pico/ble_midi_europi.uf2
 
 - 当前固件只实现了 BLE MIDI 接收链路，不包含发送功能。
 - 目前目标平台固定为 `pico2_w / RP2350`，还不是一个面向所有 EuroPi 变体的通用工程。
-- `trigger_us` 已存在于配置中，但暂时没有在当前面板 UI 中开放调整入口。
-- `Gate` 模式当前以 note gate 场景为主。
 - 输出精度依赖实际硬件校准，建议在上机后完成一次完整校准。
