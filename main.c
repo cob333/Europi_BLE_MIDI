@@ -107,6 +107,7 @@ int main(void) {
     ble_midi_transport_set_realtime_callback(&transport, midi_dispatch_event, &midi_rt);
     ble_midi_btstack_init(&ble, &transport);
     control_scan_init(&controls);
+    control_scan_sync_from_app(&controls, &app);
     europi_board_oled_draw_lines("EuroPi BLE MIDI", "BLE MIDI READY", "Waiting advert", "Rendering UI...");
     sleep_ms(STARTUP_SPLASH_READY_MS);
     printf("[SYS] clk_sys boot=%luHz\n", (unsigned long) clock_get_hz(clk_sys));
@@ -184,6 +185,8 @@ int main(void) {
                 rt_lock_try_exit(&rt_lock, save);
                 have_deferred_ui_event = false;
             } else if (ui_event.type == UI_EVT_BOTH_HOLD_CALIBRATE) {
+                uint32_t save;
+
                 save_feedback_active = false;
                 ble_midi_transport_set_paused(&transport, true);
                 ble_midi_transport_reset_timing(&transport, true);
@@ -191,9 +194,17 @@ int main(void) {
                 (void) ble_midi_calibration_run(&storage, &app.config);
                 ble_midi_app_init(&app, &app.config, &output);
                 ble_midi_app_set_ble_connected(&app, ble_midi_btstack_is_connected(&ble));
+                control_scan_sync_from_app(&controls, &app);
                 ble_midi_transport_set_paused(&transport, false);
-                app.ui_dirty = true;
                 have_deferred_ui_event = false;
+                if (!save_feedback_active && app.ui_dirty) {
+                    if (rt_lock_try_enter(&rt_lock, &save)) {
+                        ble_midi_app_build_ui_snapshot(&app, &snapshot);
+                        app.ui_dirty = false;
+                        rt_lock_try_exit(&rt_lock, save);
+                        ble_midi_ui_render(&snapshot);
+                    }
+                }
             } else {
                 uint32_t save;
 
@@ -203,7 +214,15 @@ int main(void) {
                     break;
                 }
                 ble_midi_app_handle_ui_event(&app, &ui_event, &output);
-                rt_lock_try_exit(&rt_lock, save);
+                control_scan_sync_from_app(&controls, &app);
+                if (!save_feedback_active && app.ui_dirty) {
+                    ble_midi_app_build_ui_snapshot(&app, &snapshot);
+                    app.ui_dirty = false;
+                    rt_lock_try_exit(&rt_lock, save);
+                    ble_midi_ui_render(&snapshot);
+                } else {
+                    rt_lock_try_exit(&rt_lock, save);
+                }
                 have_deferred_ui_event = false;
             }
 

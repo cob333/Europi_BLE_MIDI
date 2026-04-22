@@ -62,5 +62,5 @@ void ble_midi_ui_render(const ble_midi_ui_snapshot_t *snapshot) {
             break;
     }
 
-    europi_board_oled_draw_lines(line0, line1, line2, "");
+    europi_board_oled_draw_three_lines_spread(line0, line1, line2);
 }

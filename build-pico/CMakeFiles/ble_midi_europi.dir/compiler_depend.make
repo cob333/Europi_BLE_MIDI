@@ -7692,16 +7692,24 @@ CMakeFiles/ble_midi_europi.dir/board/europi_board.c.o: /Users/yangwenhaomac/Desk
   /opt/homebrew/Cellar/arm-none-eabi-gcc/15.2.0/lib/gcc/arm-none-eabi/15.2.0/include/stdint.h
 
 CMakeFiles/ble_midi_europi.dir/input/control_scan.c.o: /Users/yangwenhaomac/Desktop/EuroPi/BLE_MIDI/input/control_scan.c \
+  /Users/yangwenhaomac/Desktop/EuroPi/BLE_MIDI/app/ble_midi_app.h \
+  /Users/yangwenhaomac/Desktop/EuroPi/BLE_MIDI/app/clock_engine.h \
+  /Users/yangwenhaomac/Desktop/EuroPi/BLE_MIDI/app/voice_allocator.h \
   /Users/yangwenhaomac/Desktop/EuroPi/BLE_MIDI/ble_midi_types.h \
   /Users/yangwenhaomac/Desktop/EuroPi/BLE_MIDI/board/europi_board.h \
   /Users/yangwenhaomac/Desktop/EuroPi/BLE_MIDI/input/control_scan.h \
+  /Users/yangwenhaomac/Desktop/EuroPi/BLE_MIDI/output/cv_output.h \
+  /Users/yangwenhaomac/Desktop/EuroPi/BLE_MIDI/output/pulse_scheduler.h \
   /Users/yangwenhaomac/Desktop/Eurorack/Perfomer/performer/tools/gcc-arm-none-eabi/arm-none-eabi/include/_ansi.h \
   /Users/yangwenhaomac/Desktop/Eurorack/Perfomer/performer/tools/gcc-arm-none-eabi/arm-none-eabi/include/_newlib_version.h \
+  /Users/yangwenhaomac/Desktop/Eurorack/Perfomer/performer/tools/gcc-arm-none-eabi/arm-none-eabi/include/alloca.h \
   /Users/yangwenhaomac/Desktop/Eurorack/Perfomer/performer/tools/gcc-arm-none-eabi/arm-none-eabi/include/machine/_default_types.h \
   /Users/yangwenhaomac/Desktop/Eurorack/Perfomer/performer/tools/gcc-arm-none-eabi/arm-none-eabi/include/machine/_types.h \
   /Users/yangwenhaomac/Desktop/Eurorack/Perfomer/performer/tools/gcc-arm-none-eabi/arm-none-eabi/include/machine/ieeefp.h \
+  /Users/yangwenhaomac/Desktop/Eurorack/Perfomer/performer/tools/gcc-arm-none-eabi/arm-none-eabi/include/machine/stdlib.h \
   /Users/yangwenhaomac/Desktop/Eurorack/Perfomer/performer/tools/gcc-arm-none-eabi/arm-none-eabi/include/newlib.h \
   /Users/yangwenhaomac/Desktop/Eurorack/Perfomer/performer/tools/gcc-arm-none-eabi/arm-none-eabi/include/stdint.h \
+  /Users/yangwenhaomac/Desktop/Eurorack/Perfomer/performer/tools/gcc-arm-none-eabi/arm-none-eabi/include/stdlib.h \
   /Users/yangwenhaomac/Desktop/Eurorack/Perfomer/performer/tools/gcc-arm-none-eabi/arm-none-eabi/include/string.h \
   /Users/yangwenhaomac/Desktop/Eurorack/Perfomer/performer/tools/gcc-arm-none-eabi/arm-none-eabi/include/sys/_intsup.h \
   /Users/yangwenhaomac/Desktop/Eurorack/Perfomer/performer/tools/gcc-arm-none-eabi/arm-none-eabi/include/sys/_stdint.h \

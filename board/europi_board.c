@@ -340,6 +340,38 @@ static void oled_draw_char(uint8_t x, uint8_t page, char ch) {
     g_board.oled_buffer[base + 7u] = 0x00u;
 }
 
+static void oled_draw_char_y(uint8_t x, uint8_t y, char ch) {
+    const uint8_t *glyph = oled_glyph(ch);
+    uint8_t column;
+    uint8_t top_page;
+    uint8_t bit_shift;
+
+    if (x + OLED_CHAR_WIDTH > EUROPI_OLED_WIDTH || y >= EUROPI_OLED_HEIGHT) {
+        return;
+    }
+
+    top_page = (uint8_t) (y / 8u);
+    bit_shift = (uint8_t) (y & 0x07u);
+
+    for (column = 0u; column < OLED_CHAR_WIDTH; ++column) {
+        uint8_t glyph_column = 0u;
+        uint8_t page = top_page;
+        uint16_t base = ((uint16_t) page * EUROPI_OLED_WIDTH) + x + column;
+
+        if (column >= 1u && column <= 5u) {
+            glyph_column = glyph[column - 1u];
+        }
+
+        if (page < OLED_PAGE_COUNT) {
+            g_board.oled_buffer[base] |= (uint8_t) (glyph_column << bit_shift);
+        }
+        if (bit_shift != 0u && (page + 1u) < OLED_PAGE_COUNT) {
+            base = ((uint16_t) (page + 1u) * EUROPI_OLED_WIDTH) + x + column;
+            g_board.oled_buffer[base] |= (uint8_t) (glyph_column >> (8u - bit_shift));
+        }
+    }
+}
+
 static void oled_draw_line_text(uint8_t line_index, const char *text) {
     uint8_t column;
 
@@ -350,6 +382,19 @@ static void oled_draw_line_text(uint8_t line_index, const char *text) {
             ch = text[column];
         }
         oled_draw_char((uint8_t) (column * OLED_CHAR_WIDTH), line_index, ch);
+    }
+}
+
+static void oled_draw_text_y(uint8_t y, const char *text) {
+    uint8_t column;
+
+    for (column = 0u; column < OLED_TEXT_WIDTH; ++column) {
+        char ch = ' ';
+
+        if (text != NULL && text[column] != '\0') {
+            ch = text[column];
+        }
+        oled_draw_char_y((uint8_t) (column * OLED_CHAR_WIDTH), y, ch);
     }
 }
 
@@ -559,6 +604,39 @@ void europi_board_oled_draw_lines(const char *line0, const char *line1, const ch
            g_board.last_lines[1],
            g_board.last_lines[2],
            g_board.last_lines[3]);
+#endif
+}
+
+void europi_board_oled_draw_three_lines_spread(const char *line0, const char *line1, const char *line2) {
+    const char *lines[OLED_TEXT_LINE_COUNT] = {line0, line1, line2, ""};
+    static const uint8_t y_positions[3] = {0u, 12u, 24u};
+    bool changed = false;
+    uint8_t index;
+
+    for (index = 0u; index < OLED_TEXT_LINE_COUNT; ++index) {
+        char formatted[OLED_TEXT_WIDTH + 1u];
+        snprintf(formatted, sizeof(formatted), "%-16.16s", lines[index] != NULL ? lines[index] : "");
+        if (memcmp(g_board.last_lines[index], formatted, sizeof(formatted)) != 0) {
+            memcpy(g_board.last_lines[index], formatted, sizeof(formatted));
+            changed = true;
+        }
+    }
+
+    if (!changed) {
+        return;
+    }
+
+    oled_clear_buffer();
+    for (index = 0u; index < 3u; ++index) {
+        oled_draw_text_y(y_positions[index], g_board.last_lines[index]);
+    }
+    oled_flush();
+
+#if EUROPI_DEBUG_OLED_MIRROR
+    printf("\n[OLED]\n%s\n%s\n%s\n\n",
+           g_board.last_lines[0],
+           g_board.last_lines[1],
+           g_board.last_lines[2]);
 #endif
 }
 

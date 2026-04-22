@@ -72,6 +72,7 @@ CMakeFiles/ble_midi_europi.dir/main.c.o: \
  /Users/yangwenhaomac/pico/pico-sdk/src/rp2350/hardware_structs/include/hardware/structs/powman.h \
  /Users/yangwenhaomac/pico/pico-sdk/src/rp2350/hardware_regs/include/hardware/regs/powman.h \
  /Users/yangwenhaomac/Desktop/EuroPi/BLE_MIDI/input/control_scan.h \
+ /Users/yangwenhaomac/Desktop/EuroPi/BLE_MIDI/app/ble_midi_app.h \
  /Users/yangwenhaomac/Desktop/EuroPi/BLE_MIDI/output/cv_output.h \
  /Users/yangwenhaomac/pico/pico-sdk/src/rp2_common/pico_cyw43_arch/include/pico/cyw43_arch.h \
  /Users/yangwenhaomac/pico/pico-sdk/lib/cyw43-driver/src/cyw43.h \

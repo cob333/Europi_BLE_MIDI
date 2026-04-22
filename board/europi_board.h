@@ -43,6 +43,7 @@ void europi_board_get_output_calibration(
     uint16_t calibration[BLE_MIDI_CV_COUNT][BLE_MIDI_CALIBRATION_POINTS]
 );
 void europi_board_oled_draw_lines(const char *line0, const char *line1, const char *line2, const char *line3);
+void europi_board_oled_draw_three_lines_spread(const char *line0, const char *line1, const char *line2);
 void europi_board_oled_draw_centered(const char *line0, const char *line1, const char *line2, const char *line3);
 bool europi_board_oled_ready(void);
 
